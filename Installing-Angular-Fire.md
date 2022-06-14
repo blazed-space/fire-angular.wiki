@@ -29,6 +29,6 @@ Once you have run the above command, navigate to [localhost:4200](http://localho
 
 ## Deployment
 
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg "Deploy to Netlify")](https://app.netlify.com/start/deploy?repository=https://github.com/blazed-space/fire-angular/)
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg "Deploy to Netlify")](https://app.netlify.com/start/deploy?repository=https://github.com/blazed-space/fire-angular)
 
 You can take advantage of this project's netlify.toml file, which allows you to deploy it to [Netlify](https://netlify.com/) without any further configuration. 
