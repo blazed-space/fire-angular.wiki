@@ -13,6 +13,8 @@ Next, you will want to install NPM dependencies
 npm install
 ```
 
+## Development
+
 You can run a local development server using Angular's CLI utility, make sure it is installed
 ```sh
 npm install -g @angular/cli
