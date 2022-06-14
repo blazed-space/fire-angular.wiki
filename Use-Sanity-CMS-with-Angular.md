@@ -144,32 +144,32 @@ export interface Movie {
 
 @Component({
  selector: 'app-movies',
-		  template: `
-			<main class="container">
-			  <div *ngFor="let movie of movies$ | async">
-				<img [src]="movie.poster | sanityImage:200" />
-				<h3>{{ movie.title }}</h3>
-				<p>Released on {{ movie.releaseDate | date }}</p>
-			  </div>
-			</main>
-		  `,
-		  styleUrls: ['./movies.component.css']
-		})
-		export class MoviesComponent implements OnInit {
-		  movies$: Observable<Movie[]>
+  template: `
+   <main class="container">
+    <div *ngFor="let movie of movies$ | async">
+     <img [src]="movie.poster | sanityImage:200" />
+     <h3>{{ movie.title }}</h3>
+     <p>Released on {{ movie.releaseDate | date }}</p>
+    </div>
+   </main>
+  `,
+  styleUrls: ['./movies.component.css']
+})
+export class MoviesComponent implements OnInit {
+ movies$: Observable<Movie[]>
 			
-		  constructor(private sanityService: SanityService ) { 
-			 this.movies$ = this.sanityService.fetch<Movie[]>(
-			  `*[_type == "movie"]{
-				_id,
-				title,
-				releaseDate,
-				poster,
-				author->
-			  }`
-			 )  
-		  }
-		}
+ constructor(private sanityService: SanityService ) { 
+  this.movies$ = this.sanityService.fetch<Movie[]>(
+   `*[_type == "movie"]{
+      _id,
+      title,
+      releaseDate,
+      poster,
+      author->
+   }`
+  )  
+ }
+}
 ``
 
 8. Make HttpClient available to all modules
