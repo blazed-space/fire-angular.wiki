@@ -132,7 +132,9 @@ export class SanityImagePipe implements PipeTransform {
 ```ts
  import { Observable } from 'rxjs';
  import { SanityService } from '../sanity-service.service';
+```
 7. Use in your application:
+```ts
 export interface Movie {
  _id: String,
  title: String,
@@ -170,7 +172,7 @@ export class MoviesComponent implements OnInit {
   )  
  }
 }
-``
+```
 
 8. Make HttpClient available to all modules
 - Add import to app.module.ts:
