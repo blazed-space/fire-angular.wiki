@@ -37,3 +37,14 @@ export class ExampleComponent implements OnInit {
 ### Sources
 - [Checkbox Change Value](https://stackoverflow.com/questions/47068222/angular-4-checkbox-change-value)
 - [ngIf...then...else](https://ultimatecourses.com/blog/angular-ngif-else-then)
+
+## Index w/ for loop
+```html
+<ul>
+    <li *ngFor="let item of items; let i = index" [attr.data-index]="i">
+        {{item}}
+    </li>
+</ul>
+```
+### Sources
+- [ngFor w/ index](https://stackoverflow.com/questions/35405618/ngfor-with-index-as-value-in-attribute)
