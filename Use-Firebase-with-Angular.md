@@ -51,6 +51,17 @@ export class AppComponent {
 
 ## Firebase Authentication
 1. Basic Usage
+- Add to your app.module.ts file:
+```ts
+...
+import { FIREBASE_OPTIONS } from '@angular/fire/compat';
+...
+  providers: [
+    { provide: FIREBASE_OPTIONS, useValue: environment.firebase }
+  ],
+...
+```
+- Add to your component.html file:
 ```html
 import { Component } from '@angular/core';
 import { AngularFireAuth } from '@angular/fire/compat/auth';
@@ -80,6 +91,7 @@ export class AppComponent {
   }
 }
 ```
+
 2. Setup Persistence
 ```ts
 import { PERSISTENCE } from '@angular/fire/compat/auth';
