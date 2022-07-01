@@ -5,7 +5,10 @@ Since Google makes Firebase and Angular, they have made it simple to use Firesto
 ng add @angular/fire
 ```
 2. Next, follow the prompts to automatically bootstrap your Angular application with the necessary config options.
-3. You can use it as follows, in any component:
+**DONE!** You now are ready to start setting up your desired Firebase service(s).
+
+## Firestore
+1. You can use it as follows, in any component:
 ```ts
 import { Firestore, collectionData, collection } from '@angular/fire/firestore';
 import { Observable } from 'rxjs';
@@ -33,7 +36,7 @@ export class AppComponent {
  }
 }	
 ```
-4. You may also need to update the rules for your Firestore DB:
+2. You may also need to update the rules for your Firestore DB:
 ```
  rules_version = '2';
  service cloud.firestore {
@@ -45,3 +48,62 @@ export class AppComponent {
   }
  }
 ```
+
+## Firebase Authentication
+1. Basic Usage
+```html
+import { Component } from '@angular/core';
+import { AngularFireAuth } from '@angular/fire/compat/auth';
+import firebase from 'firebase/compat/app';
+
+@Component({
+  selector: 'app-root',
+  template: `
+    <div *ngIf="auth.user | async as user; else showLogin">
+      <h1>Hello {{ user.displayName }}!</h1>
+      <button (click)="logout()">Logout</button>
+    </div>
+    <ng-template #showLogin>
+      <p>Please login.</p>
+      <button (click)="login()">Login with Google</button>
+    </ng-template>
+  `,
+})
+export class AppComponent {
+  constructor(public auth: AngularFireAuth) {
+  }
+  login() {
+    this.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+  }
+  logout() {
+    this.auth.signOut();
+  }
+}
+```
+2. Setup Persistence
+```ts
+import { PERSISTENCE } from '@angular/fire/compat/auth';
+
+@NgModule({
+  // ... Existing configuration
+  providers: [
+    // ... Existing Providers
+    { provide: PERSISTENCE, useValue: 'session' },
+  ]
+})
+export class AppModule { }
+```
+3. Authenticated Route Guards
+```ts
+import { AngularFireAuthGuard } from '@angular/fire/compat/auth-guard';
+
+export const routes: Routes = [
+    { path: '',      component: AppComponent },
+    { path: 'items', component: ItemListComponent, canActivate: [AngularFireAuthGuard] },
+]
+```
+
+### Sources
+- [AngularFire on Firebaseopensource](https://firebaseopensource.com/projects/angular/angularfire2/)
+- [AngularFire on Github](https://github.com/angular/angularfire)
+- [AngularFire on NPM](https://www.npmjs.com/package/@angular/fire)
