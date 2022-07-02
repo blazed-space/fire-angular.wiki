@@ -60,5 +60,18 @@ export class ExampleComponent {
 </ul>`
 ```
 
+7. Add the following to app-routing.module.ts to setup protected routes:
+```ts
+...
+import { AuthGuard } from '@auth0/auth0-angular';
+...
+const routes: Routes = [
+...
+{ path: 'profile', component: ProfileComponent, canActivate: [AuthGuard] },
+...
+];
+...
+```
+
 ### Sources
 - [Auth0 & Angular Quickstart](https://auth0.com/docs/quickstart/spa/angular/01-login)
