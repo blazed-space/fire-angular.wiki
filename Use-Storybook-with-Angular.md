@@ -67,4 +67,6 @@ Add the following line at the bottom:
 fs.inotify.max_user_watches=524288
 ```
 And then save & exit.
+
+## Sources
 - [System Limit for Number of File Watchers](https://stackoverflow.com/questions/55763428/react-native-error-enospc-system-limit-for-number-of-file-watchers-reached)
