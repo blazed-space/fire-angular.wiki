@@ -120,3 +120,4 @@ export const routes: Routes = [
 - [AngularFire on Github](https://github.com/angular/angularfire)
 - [AngularFire on NPM](https://www.npmjs.com/package/@angular/fire)
 - [Nullinjector Error Fix](https://stackoverflow.com/questions/55241779/nullinjectorerror-no-provider-for-injectiontoken-angularfire2-app-options)
+- [Object Not Assignable Error Fix](https://stackoverflow.com/questions/70505547/type-observabledocumentdata-is-not-assignable)
