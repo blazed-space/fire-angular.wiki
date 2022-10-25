@@ -5,6 +5,14 @@ Since Google makes Firebase and Angular, they have made it simple to use Firesto
 ng add @angular/fire
 ```
 2. Next, follow the prompts to automatically bootstrap your Angular application with the necessary config options.
+Open up app.module.ts, and add the following:
+```sh
+import { CommonModule } from '@angular/common';
+...
+imports: [
+CommonModule
+...
+```
 **DONE!** You now are ready to start setting up your desired Firebase service(s).
 
 ## Firestore
