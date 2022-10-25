@@ -31,8 +31,8 @@ interface Item {
 export class AppComponent {
  item$: Observable<Item[]>;
  constructor(firestore: Firestore) {
-  const collection = collection(firestore, 'items');
-  this.item$ = collectionData(collection);
+  const col = collection(firestore, 'items');
+  this.item$ = collectionData(col) as Observable<Item[]>;
  }
 }	
 ```
