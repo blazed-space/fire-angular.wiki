@@ -58,3 +58,13 @@ export const Main = () => ({
     `
 });
 ```
+**Note:** If you run in to an error such as "System Limit for Number of File Watchers", follow the steps below:
+```sh
+sudo nano /etc/sysctl.conf
+```
+Add the following line at the bottom:
+```
+fs.inotify.max_user_watches=524288
+```
+And then save & exit.
+- [System Limit for Number of File Watchers](https://stackoverflow.com/questions/55763428/react-native-error-enospc-system-limit-for-number-of-file-watchers-reached)
