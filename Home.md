@@ -33,6 +33,9 @@ Once installed, you can run a simple development server with the following comma
 ng serve
 ```
 
+## Configure/Build
+* [Application](https://github.com/blazed-space/fire-angular/wiki/App)
+
 ## Demo App
 View our live [demo app](https://fire-angular.netlify.app/home) to see what a newly installed Fire Angular boilerplate looks like.
 
